@@ -1,178 +1,91 @@
-Bazaar Bataye
-Project Overview
-Bazaar Bataye is a comprehensive agricultural intelligence platform designed to empower Indian farmers and agricultural stakeholders. It offers a user-friendly frontend, integrated with powerful backend services that leverage data analytics, machine learning for forecasting, computer vision for crop quality assessment, and cutting-edge AI for conversational assistance. The platform aims to provide valuable insights and recommendations to optimize farming practices and market decisions.
+# Bazaar Bataye
 
-The project is structured with a frontend application (built with modern web technologies) and a backend/analytical Streamlit application (which handles the core AI and data processing functionalities).
-![WhatsApp Image 2025-06-05 at 14 13 50_d7872147](https://github.com/user-attachments/assets/b45ff909-21a6-4337-9858-aa3a2c36c8b3)
+Helps farmers in Maharashtra decide when to sell. It forecasts crop prices by district, checks crop quality from a photo, and answers farming questions in Hindi, Marathi and English.
 
-Features
-Bazaar Bataye provides the following core functionalities:
+**Second place, Code The Cloud**, a national-level 24-hour hackathon by GDG Cloud Mumbai, June 2025.
 
-1. 📈 Agri Commodity Forecasting
-Market Price Prediction: Forecasts future prices of various agricultural commodities in different districts of Maharashtra using the Prophet time series model.
-Profit Projection: Calculates potential profit based on user-defined investment and yield.
-Historical Trends: Visualizes historical monthly average prices.
-AI-ML Based Recommendations: Offers actionable advice (Hold, Sell) based on forecasted prices and thresholds, accompanied by AI-generated reasoning considering soil quality, location trends, and supply-demand factors.
-Interactive Visualizations: Presents price trends and forecasts using interactive Plotly charts.
-![image](https://github.com/user-attachments/assets/782f72ca-f2de-4608-a9d0-4b492a811e79)
-![image](https://github.com/user-attachments/assets/15e293bf-ef5a-42f3-9722-b5902719a5c3)
+![Bazaar Bataye](https://github.com/user-attachments/assets/b45ff909-21a6-4337-9858-aa3a2c36c8b3)
 
+## What it does
 
-2. 🌾 Crop Quality Predictor
-Image-Based Quality Assessment: Upload an image of a crop, and the system predicts its quality (Good, Average, Bad) using ORB (Oriented FAST and Rotated BRIEF) feature matching against a pre-defined dataset.
-Similarity Score: Displays a similarity score indicating the confidence of the prediction.
-Quality Explanation: Provides a textual explanation of the predicted quality and its implications.
-![image](https://github.com/user-attachments/assets/09bfb6fe-7249-41aa-8d55-74679ffde606)
+**Price forecast** (`agri_predictor/`)
+- Forecasts the price of a commodity in a chosen district with Prophet.
+- Estimates profit from the farmer's investment and yield, and suggests hold or sell.
+- Uses Gemini to explain the forecast in plain language.
 
+![Price forecast](https://github.com/user-attachments/assets/782f72ca-f2de-4608-a9d0-4b492a811e79)
+![Forecast chart](https://github.com/user-attachments/assets/15e293bf-ef5a-42f3-9722-b5902719a5c3)
 
-3. 🤖 AgriBot - Multilingual Chat
-AI-Powered Agricultural Advisor: A conversational chatbot powered by Google's Gemini model (via Vertex AI), designed to answer farmers' questions.
-Multilingual Support: Understands and responds in Hindi, Marathi, and English.
-![image](https://github.com/user-attachments/assets/b8d94e46-754c-461d-8ea7-f6de36cd7b00)
-![image](https://github.com/user-attachments/assets/3e8422dd-c3c1-4d9b-8a8e-52ff5591d210)
+**Crop quality check** (`image_detection/`)
+- Compares an uploaded photo with a set of reference photos using OpenCV's ORB feature matching.
+- Returns good, average or bad, with a similarity score and a short explanation.
 
+![Crop quality check](https://github.com/user-attachments/assets/09bfb6fe-7249-41aa-8d55-74679ffde606)
 
-Context-Aware Advice: Provides clean, informative, and friendly advice relevant to Indian agriculture.
-Technologies Used
-This project utilizes a blend of modern frontend and robust backend technologies:
+**AgriBot** (`agri_bot/`)
+- Gemini chatbot for farming questions in Hindi, Marathi and English.
 
-Frontend
-Framework: React
-Build Tool: Vite
-Language: TypeScript
-UI Components: shadcn-ui
-Styling: Tailwind CSS
-Backend/Analytics (Streamlit Application)
-Web Framework: Streamlit
-Data Manipulation: Pandas, NumPy
-Time Series Forecasting: Prophet (from Meta)
-Data Visualization: Plotly (Graph Objects and Express)
-AI/ML Models: Google Gemini (via Google Cloud Vertex AI)
-Image Processing: OpenCV (cv2), PIL (Pillow)
-HTTP Requests: requests library (potentially for frontend-backend communication or external APIs)
-PDF Generation (Future): ReportLab (imported, suggesting future report generation features)
-Setup and Installation
-This project consists of two main parts: a frontend application and a Streamlit-based backend/analytics application.
+![AgriBot](https://github.com/user-attachments/assets/b8d94e46-754c-461d-8ea7-f6de36cd7b00)
+![AgriBot conversation](https://github.com/user-attachments/assets/3e8422dd-c3c1-4d9b-8a8e-52ff5591d210)
 
-Prerequisites
-Python 3.8+
-Node.js & npm (for the frontend)
-A Google Cloud Project with the Vertex AI API enabled.
-A Service Account with the 'Vertex AI User' role for your Google Cloud Project.
-A dataset for crop quality prediction in the dataset directory (structured as dataset/good/, dataset/average/, dataset/bad/ with reference images inside).
-A CSV data file named maharashtra_market_daily_complete.csv containing commodity price data.
-1. Frontend Setup
-A. Local Development:
+## Built with
 
-Clone the repository:
-Bash
+| Part | Tools |
+| --- | --- |
+| Website | React, TypeScript, Vite, Tailwind CSS, shadcn/ui |
+| Forecast app | Streamlit, Prophet, pandas, Plotly, Gemini API |
+| Quality check | Streamlit, OpenCV, Pillow |
+| Chatbot | Streamlit, Gemini API |
 
-git clone <YOUR_GIT_URL> # Replace with your project's Git URL
-cd <YOUR_PROJECT_NAME> # Replace with your project's directory name
-Install dependencies:
-Bash
+## Project structure
 
-npm install
-Start the development server:
-Bash
+```text
+agri_predictor/              Price forecast app and price data
+agri_bot/                    Multilingual chatbot
+image_detection/             Quality check app, reference photos, CNN training script
+farm-future-forecast-main/   React website that links to the three apps
+```
 
-npm run dev
-This will launch the frontend with auto-reloading and an instant preview.
-B. Edit directly in GitHub:
+## Run it locally
 
-Navigate to the desired file(s) in your GitHub repository.
-Click the "Edit" button (pencil icon) at the top right of the file view.
-Make your changes and commit them.
-C. Use GitHub Codespaces:
+You need Python, Node.js and a [Gemini API key](https://aistudio.google.com/apikey).
 
-From your repository's main page, click the "Code" button (green).
-Select the "Codespaces" tab and click "New codespace" to launch a new environment.
-Edit files directly within Codespaces, then commit and push your changes.
-2. Streamlit Application Setup (Backend/Analytics)
-The Streamlit application will likely run separately and potentially be integrated with the frontend via API calls or embedded if your architecture allows.
+```bash
+git clone https://github.com/roshanraundal15/BazaarBataye.git
+cd BazaarBataye
+```
 
-Navigate to the Streamlit app directory:
-Assuming your Streamlit app code is in the root or a specific subdirectory, change into it. For example:
+Create the two key files. Never commit them.
 
-Bash
+```text
+agri_predictor/.env   GEMINI_API_KEY=your_key
+agri_bot/.env         GOOGLE_API_KEY=your_key
+```
 
-cd Bazaar-Bataye/agri_commodity_forecasting # Or the directory where your main Streamlit app.py is
-(Note: If all your Streamlit code is in a single app.py in the root, you might not need to cd into a subdirectory).
+Then run any of the apps from its own folder:
 
-
-Install Python dependencies:
-Create a requirements.txt file in the root of your Streamlit app's directory (or the main project root if it's a single app.py) with the following content:
-
-streamlit
-pandas
-numpy
-plotly
-prophet
-google-cloud-aiplatform # For Vertex AI and Gemini access
-opencv-python # For image processing (cv2)
-Pillow # For image handling (PIL)
-requests
-reportlab
-Then install:
-
-Bash
-
+```bash
+cd agri_predictor        # or agri_bot, or image_detection
 pip install -r requirements.txt
-Place data and model files:
-
-Ensure maharashtra_market_daily_complete.csv is in the same directory as your Streamlit app.py (or correctly relative to it).
-Place your crop quality prediction dataset directory (containing good, average, bad subfolders with images) in the same location as the relevant Streamlit app.py for quality prediction.
-
-
-Bash
-
 streamlit run app.py
-(If you have multiple Streamlit app.py files for different functionalities, run them separately, e.g., streamlit run agri_commodity_forecasting/app.py, or structure your main app.py to navigate between features.)
+```
 
-Deployment
-1. Deploying the Frontend
-Instructions for deploying your frontend will depend on your chosen hosting provider (e.g., Vercel, Netlify, GitHub Pages, etc.).
+`agri_predictor/app.py` reads its CSV from the Streamlit Cloud path `/mount/src/bazaarbataye/agri_predictor/`. To run it locally, change that line to `maharashtra_market_daily_complete.csv`.
 
-2. Deploying the Streamlit Application (Backend/Analytics)
-The Streamlit Community Cloud is the highly recommended platform for deploying the Streamlit part of this application.
+Website:
 
-Ensure GitHub Repository is Ready:
+```bash
+cd farm-future-forecast-main
+npm install
+npm run dev              # http://localhost:8080
+```
 
-Make sure all your Streamlit application files, including app.py, maharashtra_market_daily_complete.csv, the dataset directory with its images, and requirements.txt, are committed and pushed to your GitHub repository.
-CRITICAL: Do NOT commit your Google Cloud Service Account JSON key file or hardcoded API keys to GitHub.
-Configure Google Cloud Service Account as a Streamlit Secret:
+## Notes
 
-For the value, copy and paste the entire content of your Google Cloud Service Account JSON key file (downloaded during prerequisites) into the value field. This will securely provide your app with the necessary credentials to interact with Vertex AI/Gemini.
-Set Google Cloud Project ID and Location in app.py:
+- `image_detection/train_model.py` trains a small CNN on the same photos. The app uses ORB matching, not the CNN.
+- The code asks for the `gemini-2.0-flash` model, which Google [shut down in June 2026](https://ai.google.dev/gemini-api/docs/deprecations). Change the name to a current model, such as `gemini-3.6-flash`, to use the chatbot and the written explanations.
+- Forecasts come from historical prices only, so treat them as a guide.
 
-Ensure your app.py correctly defines PROJECT_ID = "baazar-bataye" and LOCATION = "us-central1" (or your chosen region) to match your Google Cloud Project.
-Deploy/Reboot App:
+## Team
 
-Once your GitHub repository is updated with the requirements.txt and all necessary files, and your Google Cloud secret is configured in Streamlit Cloud, the platform will automatically redeploy your app. You can also manually trigger a "Reboot app" from the Streamlit Cloud dashboard.
-Project Structure (Recommended for Combined Functionality)
-For better organization and maintainability, especially with multiple distinct functionalities within a single Streamlit app, consider structuring your project like this, or by splitting into multiple dedicated Streamlit apps if preferred:
-
-Bazaar-Bataye/
-├── .streamlit/
-│   ├── config.toml      # Optional: For Streamlit UI configurations
-│   └── secrets.toml     # (Local only, DO NOT COMMIT) For local secrets like GOOGLE_API_KEY
-├── agri_commodity_forecasting/
-│   └── app.py           # Main app for forecasting (or a module if integrated)
-│   └── maharashtra_market_daily_complete.csv
-├── crop_quality_predictor/
-│   └── app.py           # Main app for quality prediction (or a module if integrated)
-│   └── dataset/         # Contains reference images for quality prediction
-│       ├── good/
-│       ├── average/
-│       └── bad/
-├── agribot_chat/
-│   └── app.py           # Main app for the chatbot (or a module if integrated)
-├── frontend/            # Your React frontend project files
-│   ├── public/
-│   ├── src/
-│   ├── package.json
-│   └── vite.config.ts
-├── requirements.txt     # All Python dependencies for Streamlit apps
-├── README.md
-└── .gitignore           # Important: Include 'secrets.toml', 'service-account-key.json', 'venv*', 'node_modules'
-If your current app.py directly contains all three functionalities, you might consider refactoring it into separate Python files within logical subdirectories and then importing them into a main app.py that acts as a central orchestrator or uses Streamlit's multi-page app feature.
+Roshan Raundal, [Karan Panchal](https://github.com/karanpanchallll) and [Mayur Sapkal](https://github.com/mayursapkal41)

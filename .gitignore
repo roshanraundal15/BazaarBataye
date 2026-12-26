@@ -1,0 +1,6 @@
+# Secret keys: keep these on your own computer only
+.env
+.env.*
+!.env.example
+__pycache__/
+venv/
